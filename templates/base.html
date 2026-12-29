@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqib's Shop</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="sign">
+      <a class="name" href="/">Aqib's Shop</a>
+      <nav><a href="/">Shop</a> <a href="/about">About</a></nav>
+    </div>
+    <div class="awning"></div>
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+</body>
+</html>

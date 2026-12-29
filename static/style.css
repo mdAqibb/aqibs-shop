@@ -1,0 +1,79 @@
+@font-face { font-family: "Baloo 2"; src: url(baloo-2-latin-wght-normal.woff2); font-weight: 400 800; }
+@font-face { font-family: Hind; src: url(hind-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Hind; src: url(hind-latin-600-normal.woff2); font-weight: 600; }
+
+:root {
+  --blue: #1b3a8f;
+  --yellow: #ffc72c;
+  --red: #d3263a;
+  --wall: #dcebf2;
+  --wood: #a9693a;
+  --ink: #13224a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.125rem/1.55 Hind, sans-serif; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* The painted signboard and awning */
+.sign {
+  background: var(--yellow);
+  padding: 1.25rem max(1.25rem, calc(50% - 32rem)) .75rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem;
+}
+.sign a { color: var(--blue); text-decoration: none; }
+.name { font: 800 clamp(2.75rem, 9vw, 5.5rem)/1 "Baloo 2", sans-serif; letter-spacing: -.02em; text-shadow: 3px 3px 0 #fff; }
+nav { display: flex; gap: 1.5rem; font-weight: 600; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.awning {
+  height: 56px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56'%3E%3Cpath d='M0 0h48v32a24 24 0 0 1-48 0z' fill='%23d3263a'/%3E%3Cpath d='M48 0h48v32a24 24 0 0 1-48 0z' fill='%23fff'/%3E%3C/svg%3E") repeat-x center top;
+}
+
+main { max-width: 66.5rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.15 "Baloo 2", sans-serif; margin: 0 0 1rem; text-wrap: balance; }
+p { margin: 0 0 1rem; max-width: 34rem; }
+
+/* Items stand on a wooden shelf */
+.stand { display: flex; align-items: flex-end; justify-content: center; height: 17rem; border-bottom: 18px solid var(--wood); }
+.stand img { display: block; width: auto; height: 88%; max-width: 88%; object-fit: contain; object-position: bottom; }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.shelf a { display: block; color: inherit; text-decoration: none; text-align: center; }
+.shelf a:hover .label { text-decoration: underline; text-underline-offset: .25em; }
+.label { display: block; font-weight: 600; font-size: 1.25rem; }
+.tag {
+  display: inline-block; margin: -6px 0 .75rem; padding: .7rem 1rem .3rem;
+  background: var(--yellow); color: var(--blue);
+  font: 700 1.375rem/1 "Baloo 2", sans-serif;
+  clip-path: polygon(12% 0, 88% 0, 100% 28%, 100% 100%, 0 100%, 0 28%);
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.big { height: 24rem; }
+.price { font: 700 2.25rem/1 "Baloo 2", sans-serif; color: var(--blue); }
+
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input { display: block; width: 100%; max-width: 22rem; padding: .7rem .8rem; margin-bottom: 1rem; font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 4px; }
+button { padding: .75rem 1.75rem .65rem; font: 700 1.25rem/1.2 "Baloo 2", sans-serif; color: #fff; background: var(--blue); border: 0; border-radius: 4px; cursor: pointer; }
+button:hover { background: var(--ink); }
+.problem { max-width: 24rem; margin: 0 0 1.25rem; padding: .8rem 1rem; background: #fff; border: 2px solid var(--red); border-radius: 4px; }
+.problem strong { color: #a3142a; font-size: 1.25rem; }
+.problem p { margin: 0; }
+.small { margin-top: 1.25rem; font-size: 1rem; }
+
+.receipt { max-width: 34rem; margin: 0 0 1.5rem; background: #fff; }
+.receipt div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .7rem 1.25rem; border-bottom: 2px dashed var(--wall); }
+.receipt dt { flex: none; }
+.receipt dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.receipt .status { background: var(--yellow); border: 0; }
+.receipt .failed { background: #a3142a; color: #fff; }
+.receipt .paid { background: #17663a; color: #fff; }
+
+.about { font-size: clamp(2.5rem, 9vw, 6rem); padding: 3rem 0; }
+
+@media (max-width: 44rem) {
+  .shelf { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .split { grid-template-columns: 1fr; gap: 2rem; }
+  .stand, .big { height: 15rem; }
+}

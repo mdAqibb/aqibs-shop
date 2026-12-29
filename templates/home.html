@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Pick something off the shelf</h1>
+<ul class="shelf">
+  {% for id, item in items.items() %}
+  <li>
+    <a href="/item/{{ id }}">
+      <span class="stand"><img src="/static/{{ id }}.svg" alt=""></span>
+      <span class="tag">₹{{ "{:,.0f}".format(item.price / 100) }}</span>
+      <span class="label">{{ item.name }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="split">
+  <div class="stand big"><img src="/static/{{ id }}.svg" alt="{{ item.name }}"></div>
+  <div>
+    <h1>{{ item.name }}</h1>
+    <p>{{ item.about }}</p>
+    <p class="price">₹{{ "{:,.0f}".format(item.price / 100) }}</p>
+    <form action="/checkout" method="post">
+      <input type="hidden" name="item" value="{{ id }}">
+      {% if price_in_form %}<input type="hidden" name="amount" value="{{ item.price }}">{% endif %}
+      <label for="name">Your name</label>
+      <input id="name" name="name" required autocomplete="name">
+      <button>Buy</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

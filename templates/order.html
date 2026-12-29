@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}{% if can_check %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block main %}
+<h1>Your order</h1>
+{% for order in orders %}
+<dl class="receipt">
+  <div><dt>Name</dt><dd>{{ order.name }}</dd></div>
+  <div><dt>Item</dt><dd>{{ order.item }}</dd></div>
+  <div><dt>Price</dt><dd>₹{{ "{:,.0f}".format(order.amount / 100) }}</dd></div>
+  <div><dt>Order</dt><dd>{{ order.id }}</dd></div>
+  <div><dt>Boxes shipped</dt><dd>{{ order.boxes }}</dd></div>
+  <div class="status {{ order.status }}"><dt>Payment</dt><dd>{{ order.status }}</dd></div>
+</dl>
+{% endfor %}
+{% if can_check %}
+<form action="/check" method="post">
+  <input type="hidden" name="id" value="{{ orders[0].id }}">
+  <button>Check with Razorpay</button>
+</form>
+{% endif %}
+{% endblock %}
